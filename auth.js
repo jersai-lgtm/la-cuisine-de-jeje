@@ -700,6 +700,9 @@ function afficherErreurAuth(msg) {
 // MODALES AUTH
 // ==============================
 window.ouvrirModalAuth = function(onglet) {
+  // Le bouton Connexion vit DANS la feuille du compte (z-index 10041) : sans la
+  // fermer, la modale (9999) s'ouvrait derrière. Même geste que les lignes du menu.
+  if (typeof window.fermerMenuCompte === "function") window.fermerMenuCompte();
   const m = document.getElementById("modal-auth");
   if (m) m.classList.add("visible");
   switchAuthTab(onglet || "connexion");
@@ -725,6 +728,8 @@ window.switchAuthTab = function(onglet) {
 window.ouvrirModalProfil = function() {
   const p = window.userProfile;
   if (!p) return;
+  // Idem ouvrirModalAuth : l'avatar connecté est lui aussi dans la feuille du compte.
+  if (typeof window.fermerMenuCompte === "function") window.fermerMenuCompte();
   const modal = document.getElementById("modal-profil");
   if (!modal) return;
   modal.classList.add("visible");
