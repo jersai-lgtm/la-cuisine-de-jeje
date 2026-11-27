@@ -496,6 +496,10 @@ function getIngredientsCourses(nom, personnes) {
 // === Helpers pour le sélecteur de personnes dans la fiche ===
 
 // Détermine l'unité (singulier/pluriel) selon la recette
+// ⚠️ N'ajouter à cette table QUE des recettes dont la ligne nb:1 = UNE pièce. Retirées le
+// 27/11/2026 car leur ligne nb:1 = UNE PERSONNE (plusieurs pièces) : « 4 pancakes » donnait
+// de quoi en faire une dizaine. → pancakes, momos, falafel, paodequeijo, sables, chouquettes,
+// tuilesamandes, rocherscoco, challah, cramique, kanelbullar, painaulait, eclair, maamoul.
 function getUniteRecette(nom, n) {
   const unites = {
     // 💪 Recettes sport dosées par unité individuelle (shaker / boule)
@@ -530,8 +534,6 @@ function getUniteRecette(nom, n) {
     "financiers":      ["financier", "financiers"],
     "macarons":        ["macaron", "macarons"],
     "gyoza":           ["gyoza", "gyozas"],
-    "momos":           ["momo", "momos"],
-    "falafel":         ["falafel", "falafels"],
     "canelebordelais": ["canelé", "canelés"],
     "sushimaison":     ["sushi", "sushis"],
     "pintxosbasques":  ["pintxo", "pintxos"],
@@ -552,9 +554,7 @@ function getUniteRecette(nom, n) {
     "nicecreambanane":  ["bol", "bols"],
     "esquimauxfraise":  ["esquimau", "esquimaux"],
     "brochettesfruits": ["brochette", "brochettes"],
-    "pancakes":        ["pancake", "pancakes"],
     "naan":            ["naan", "naans"],
-    "eclair":          ["éclair", "éclairs"],
     "energyballs":     ["boule", "boules"],
     "mozzarellamaison":   ["boule", "boules"],
     "fromagefraismaison": ["pièce", "pièces"],
@@ -569,10 +569,7 @@ function getUniteRecette(nom, n) {
     "chaussonpommes":   ["chausson", "chaussons"],
     "ciabatta":         ["pain", "pains"],
     "injera":           ["galette", "galettes"],
-    "cramique":         ["cramique", "cramiques"],
-    "painaulait":       ["pain au lait", "pains au lait"],
     "painnoix":         ["pain", "pains"],
-    "challah":          ["challah", "challahs"],
     "manakish":         ["galette", "galettes"],
     "socca":            ["galette", "galettes"],
     "hotteok":          ["hotteok", "hotteoks"],
@@ -581,21 +578,14 @@ function getUniteRecette(nom, n) {
     "cruffin":          ["cruffin", "cruffins"],
     "bagelsaumon":      ["bagel", "bagels"],
     "arepas":           ["arepa", "arepas"],
-    "paodequeijo":      ["pão", "pães"],
     "langos":           ["lángos", "lángos"],
     "pupusa":           ["pupusa", "pupusas"],
     "baleada":          ["baleada", "baleadas"],
     "barrescereales":   ["barre", "barres"],
-    "sables":           ["sablé", "sablés"],
-    "chouquettes":      ["chouquette", "chouquettes"],
-    "tuilesamandes":    ["tuile", "tuiles"],
-    "rocherscoco":      ["rocher", "rochers"],
-    "maamoul":          ["maamoul", "maamouls"],
     "browniechocolat":  ["brownie", "brownies"],
     "gaufresliege":     ["gaufre", "gaufres"],
     "dorayaki":         ["dorayaki", "dorayakis"],
     "cannolisicilien":  ["cannolo", "cannoli"],
-    "kanelbullar":      ["kanelbulle", "kanelbullar"],
     "semla":            ["semla", "semlor"],
     "kurtoskalacs":     ["kürtőskalács", "kürtőskalács"],
     "mugcakechoco":     ["mug", "mugs"],

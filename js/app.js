@@ -3077,33 +3077,9 @@ function configurerSelecteurModal(recetteCle, personnes) {
   const unite = document.getElementById("selecteur-unite");
   if (unite) {
     const v = parseInt(input.value);
-    const unites = {
-      "galettetacos": ["galette", "galettes"],
-      "painburger":   ["bun", "buns"],
-      "pizza":        ["pâton", "pâtons"],
-      "gaufres":      ["gaufre", "gaufres"],
-      "cookies":      ["cookie", "cookies"],
-      "madeleine":    ["madeleine", "madeleines"],
-      "muffins":      ["muffin", "muffins"],
-      "financiers":   ["financier", "financiers"],
-      "macarons":     ["macaron", "macarons"],
-      "gyoza":        ["gyoza", "gyozas"],
-      "momos":        ["momo", "momos"],
-      "falafel":      ["falafel", "falafels"],
-      "canelebordelais": ["canelé", "canelés"],
-      "sushimaison":  ["sushi", "sushis"],
-      "pintxosbasques": ["pintxo", "pintxos"],
-      "croissant":    ["croissant", "croissants"],
-      "fondantchocolat": ["fondant", "fondants"],
-      "paindemie":    ["tranche", "tranches"],
-      "overnightoats": ["pot", "pots"],
-      "buddhaBowl":   ["bol", "bols"],
-      "smoothiebowl": ["bol", "bols"],
-      "bowlacai":     ["bol", "bols"],
-      "pancakes":     ["pancake", "pancakes"],
-    };
-    const [sing, plur] = unites[recetteCle] || ["personne", "personnes"];
-    unite.textContent = v > 1 ? plur : sing;
+    // Source unique : getUniteRecette (tables.js), traduite en EN. L'ancienne copie
+    // locale de la table divergeait (pancakes/momos/falafel affichés en pièces).
+    if (typeof getUniteRecette === "function") unite.textContent = getUniteRecette(recetteCle, v);
   }
   
   // État des boutons aux bornes
@@ -3139,11 +3115,9 @@ function changerPersonnesModal(delta) {
   // Mettre à jour l'unité affichée
   const unite = document.getElementById("selecteur-unite");
   if (unite) {
-    // On garde la même unité mais on ajuste singulier/pluriel
-    const txt = unite.textContent;
-    // Tente de retirer un éventuel "s" final pour partir de la base singulière
-    const baseSing = txt.endsWith("s") ? txt.slice(0, -1) : txt;
-    unite.textContent = val > 1 ? baseSing + "s" : baseSing;
+    // Même source que l'ouverture (getUniteRecette) : le pluriel « +s » bricolé
+    // cassait les unités composées (pains au lait) et ignorait l'anglais.
+    if (typeof getUniteRecette === "function") unite.textContent = getUniteRecette(_recetteActuelleModal, val);
   }
   // Recalculer et mettre à jour le contenu de modal-resultat
   recalculerDansModal();
